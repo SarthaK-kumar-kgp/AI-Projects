@@ -13,6 +13,7 @@ embedding_models = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
 vectorstore = FAISS.load_local("coi_faiss",embeddings=embedding_models,allow_dangerous_deserialization=True)
 
 
+
 def create_conversation(vectorstore,model_name:str, model_temperature):
     llm = OllamaLLM(model=model_name)
     memory = ConversationBufferMemory(memory_key='chat_history',return_messages=True)
@@ -27,8 +28,8 @@ def chat_until_bye(conversation_chain):
     print("Bot: Hello! How can I assist you today?")
     
     while True:
-        user_input = input("You: ")  # Get user input
-        if "okay bye" in user_input.lower():  # Check if user says 'okay bye'
+        user_input = input("You: ")  
+        if "okay bye" in user_input.lower():  
             print("Bot: Goodbye! Have a great day!")
             break  # Exit the loop if user says 'okay bye'
         
