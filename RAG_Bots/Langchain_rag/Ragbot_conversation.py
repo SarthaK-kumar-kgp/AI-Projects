@@ -9,8 +9,9 @@ warnings.filterwarnings('ignore')
 
 
 embedding_models = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-#vector_store = DP.get_indexing('coi.pdf','coi_faiss')  uncomment this only when u want to create new vectorstor
-vectorstore = FAISS.load_local("coi_faiss",embeddings=embedding_models,allow_dangerous_deserialization=True) #this is for reloading the vector store created
+#vector_store = DP.get_indexing('coi.pdf','coi_faiss')
+vectorstore = FAISS.load_local("coi_faiss",embeddings=embedding_models,allow_dangerous_deserialization=True)
+
 
 
 def create_conversation(vectorstore,model_name:str, model_temperature):
